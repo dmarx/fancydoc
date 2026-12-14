@@ -41,7 +41,7 @@ The first independent vertical slice is intentionally narrow.
     host / application
         -> model + sequence + edit (pure values and operations)
         -> resolver + material change contract
-        -> memory reference store (optional)
+        -> memory or SQLite reference store (optional)
 
 The reference store checks known leaf bounds and every claimed trace interval
 against previously committed occurrences. This verifies exact leaf
@@ -61,8 +61,9 @@ transaction coordination. Resolver reads must return immutable exact values.
 
 1. Verify the extracted semantics against existing Substrate text fixtures
    and adapt its existing serialization without migrating the journal.
-2. Implement a normalized SQLite adapter sharing the validation contract;
-   exercise atomic host integration, historical reads and reopen.
+2. Normalized SQLite adapter: see [the persistence experiment](sqlite.md).
+   Shared validation, historical reads, reopen and host transaction tests;
+   integration and workload measurements remain future work.
 3. Define a versioned lossless portable material closure and conflict
    detection, including explicit limits on partial history and lineage.
 4. Exercise an actual manuscript or agent-context workload; measure
@@ -78,6 +79,6 @@ The initial tests include an independent per-character leaf provenance
 oracle over generated operations, historical selection, occurrence reuse,
 Unicode, repeated occurrences, exact reanchor, forged leaf lineage,
 stale-head rejection and atomic rejection. They do not establish complete
-intermediate-lineage proof, durable backend conformance, security or
-representative performance. Future backends should run common fixtures,
+intermediate-lineage proof, corruption resistance, security or
+representative performance. Both reference backends run common fixtures,
 including counterfeit controls for provenance and revision corruption.
