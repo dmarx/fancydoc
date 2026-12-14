@@ -37,3 +37,9 @@ semantic equivalence, live transclusion or independent transaction service.
 
 See [architecture and requirements](docs/design.md) for contracts, limitations
 and next experiments. API and wire formats are not yet stable.
+
+## SQLite persistence experiment
+
+`from fancydoc.sqlite import SQLiteStore` provides durable normalized relational
+storage with the same material contracts. See [SQLite adapter](docs/sqlite.md)
+for host transaction integration and limitations.
