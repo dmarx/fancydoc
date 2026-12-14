@@ -43,3 +43,8 @@ and next experiments. API and wire formats are not yet stable.
 `from fancydoc.sqlite import SQLiteStore` provides durable normalized relational
 storage with the same material contracts. See [SQLite adapter](docs/sqlite.md)
 for host transaction integration and limitations.
+
+## Portable material bundles
+
+`fancydoc.bundle` exports and loads exact material closures as read-only resolvers.
+See [portable bundles](docs/bundles.md) for closure, partial-transfer and history boundaries.
