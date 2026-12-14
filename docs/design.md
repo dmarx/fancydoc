@@ -64,8 +64,8 @@ transaction coordination. Resolver reads must return immutable exact values.
 2. Normalized SQLite adapter: see [the persistence experiment](sqlite.md).
    Shared validation, historical reads, reopen and host transaction tests;
    integration and workload measurements remain future work.
-3. Define a versioned lossless portable material closure and conflict
-   detection, including explicit limits on partial history and lineage.
+3. Portable material closure: see [bundles](bundles.md). Read-only exact
+   transfer and merge with conflict detection; writable history restore remains open.
 4. Exercise an actual manuscript or agent-context workload; measure
    representation size, local edit and range access costs.
 
