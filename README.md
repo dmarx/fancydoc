@@ -1,4 +1,7 @@
-# FancyDoc
+# FancyDoc — experimental draft
+
+**Status: set aside.** This repository is an earlier experimental draft, not a dependency or active implementation target. Immediate material requirements are being implemented directly in [Simple Substrate](https://github.com/dmarx/simple-substrate). The historical experiment is retained for reference; extraction can be reconsidered later.
+
 
 Experimental, dependency-free Python library for **addressable, attributed,
 compositional text**. Material identity is independent of its organization.
