@@ -1,4 +1,5 @@
 import random
+from fancydoc.sqlite import SQLiteStore
 import unittest
 from uuid import uuid4
 
@@ -16,8 +17,13 @@ def save(store, *fragments):
 
 
 class MaterialTests(unittest.TestCase):
+    def make_store(self):
+        return MemoryStore()
+
     def setUp(self):
-        self.store = MemoryStore()
+        self.store = self.make_store()
+        if hasattr(self.store, 'close'):
+            self.addCleanup(self.store.close)
         self.a = Fragment.introduce("A😀e\u0301", "Alice")
         self.b = Fragment.introduce(" A\r\n", "Bob")
         self.address = save(self.store, self.a, self.b)
@@ -145,6 +151,12 @@ class MaterialTests(unittest.TestCase):
             self.assertEqual(observed(seq), expected)
             self.assertEqual(len({r.occurrence for r in seq.runs}), len(seq.runs))
             self.assertEqual(seq.render(self.store), "".join(x[0] for x in expected))
+
+
+class SQLiteMaterialTests(MaterialTests):
+    """Run exactly the same material fixtures against normalized SQLite."""
+    def make_store(self):
+        return SQLiteStore()
 
 
 if __name__ == "__main__":
